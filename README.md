@@ -1,16 +1,54 @@
-# React + Vite
+# Jhamobi Chatbot - Emotion & Intent Classification System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An advanced chatbot system built as part of the internship selection process for **JhaMobi Technologies**. It implements a dual-mode classification pipeline: a command-line Python utility and a premium React + Vite glassmorphic web dashboard, both powered by the **Google Gemini API** (`gemini-2.5-flash`) with structured JSON schema constraints.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Project Components
 
-## React Compiler
+This repository contains two core implementations:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. **Python CLI Chatbot (`classifier.py`)**:
+   - A zero-dependency script utilizing standard library modules (`urllib.request`) to load `.env` variables and make secure API queries.
+   - Restricts the LLM response to a strict JSON structure containing the classified fields: `"emotion"`, `"sentiment"`, `"intent"`, and `"response"`.
+   - Runs interactively in the terminal.
+   
+2. **React Web Dashboard (`src/`)**:
+   - A modern, responsive user interface styled with custom Vanilla CSS glassmorphism.
+   - Includes an **API Inspector Console** that parses the underlying JSON payload and visualizes confidence gauges/sentiment trends in real-time.
+   - Features **Quick Scenario Chips** to trigger preset emotional statements (Joy, Frustration, Anger, Curiosity, Confusion).
+   - Includes a **Conversation Analytics Tab** with SVG-based ratio graphs aggregating metrics over the active chat history.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## How to Set Up & Run
+
+### 1. API Configuration
+Create a `.env` file in the root directory (already ignored in `.gitignore`) and insert your Gemini API Key:
+```env
+VITE_GEMINI_API_KEY=your_actual_gemini_api_key_here
+```
+
+### 2. Run the Python CLI Chatbot (Zero Dependencies)
+Simply execute the script with python:
+```bash
+python classifier.py
+```
+Type any statement and hit Enter to inspect the parsed classification JSON payload and chatbot reply.
+
+### 3. Run the React Web Dashboard
+Install npm dependencies and launch the Vite local dev server:
+```bash
+npm install
+npm run dev
+```
+Open **`http://localhost:5173/`** in your browser to experience the dashboard.
+
+---
+
+## Core Classification Schema
+For every user input, the system requests and parses the following structured fields:
+- `"emotion"`: The primary underlying emotion conveyed (e.g. *Joy, Frustration, Curiosity, Confusion, Anger*).
+- `"sentiment"`: Sentiment rating categorized strictly as *Positive*, *Negative*, or *Neutral*.
+- `"intent"`: Classification of what the user is trying to achieve (e.g. *Seeking Help, Providing Feedback, General Inquiry*).
+- `"response"`: An empathetic chatbot reply tailored directly to the detected emotion and intent.
